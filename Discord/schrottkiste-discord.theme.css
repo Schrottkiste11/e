@@ -1,7 +1,7 @@
 /**
  * @name Schrottkiste
  * @author Luka (mit Claude)
- * @version 1.8.0
+ * @version 1.8.1
  * @description Dunkles Grau mit warmem Gelb im Stil von schrottkiste-community.de: Glas-Optik, weiche Rundungen, Poppins.
  * @source https://schrottkiste-community.de
  */
@@ -28,6 +28,7 @@
     --sk-name-shade: .16;          /* Schattierung der Usernamen: 0 = aus, .3 = kräftig */
     --sk-name-online: #ececf2;     /* Namen online (Mitgliederliste, Direktnachrichten) */
     --sk-offline: .6;              /* Offline: kleiner = blasser, 1 = kein Unterschied */
+    --sk-scroll: 3px;              /* Breite des Scrollbalkens */
     --sk-avatar-zoom: 2.5;         /* Zoom der Profilbilder beim Hovern: 1 = aus */
     --sk-menu-solid: .8;           /* Menüs: kleiner = durchsichtiger, 1 = deckend */
     --sk-chat-solid: .66;          /* Chat: kleiner = dein Farbverlauf scheint stärker durch, 1 = dunkelgrau */
@@ -495,8 +496,12 @@ section[class*="title"] [class*="children"] {
     scrollbar-color: auto !important;
 }
 ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: calc(var(--sk-scroll) + 2px);
+    height: calc(var(--sk-scroll) + 2px);
+}
+:is([class*="auto_"], [class*="thin_"]):not([class*="none_"])::-webkit-scrollbar {
+    width: calc(var(--sk-scroll) + 2px) !important;
+    height: calc(var(--sk-scroll) + 2px) !important;
 }
 ::-webkit-scrollbar-track {
     background: transparent !important;
@@ -508,7 +513,7 @@ section[class*="title"] [class*="children"] {
     visibility: visible !important;
     min-height: 40px;
     background: var(--sk-accent) padding-box !important;
-    border: 2px solid transparent !important;
+    border: 1px solid transparent !important;
     border-radius: 999px !important;
 }
 
