@@ -1,7 +1,7 @@
 /**
  * @name Schrottkiste
  * @author Luka (mit Claude)
- * @version 1.7.0
+ * @version 1.7.1
  * @description Dunkles Grau mit warmem Gelb im Stil von schrottkiste-community.de: Glas-Optik, weiche Rundungen, Poppins.
  * @source https://schrottkiste-community.de
  */
@@ -430,11 +430,23 @@ nav [class*="blobContainer"] [class*="icon"] {
     box-shadow: 0 14px 40px rgba(0, 0, 0, .45) !important;
 }
 
-/* Spalten-Köpfe wie die Header-Leiste auf der Website */
-[class*="title"] [class*="children"],
-section[class*="title"] {
-    border-bottom: 1px solid var(--sk-line) !important;
+/* Kopfleiste (Chat und Anruf): keine Trennlinien */
+section[class*="title"],
+section[class*="title"] [class*="children"] {
+    border-bottom: 0 !important;
     box-shadow: none !important;
+}
+
+/* Vollbild-Stream: keine farbige Linie am oberen Rand */
+:has([class*="fullScreen_"]) {
+    border-top-width: 0 !important;
+}
+#app-mount:fullscreen:has([class*="fullScreen_"]),
+#app-mount:fullscreen :has([class*="fullScreen_"]) {
+    background: #000000 !important;
+}
+#app-mount:fullscreen [class*="fullScreen_"] {
+    box-shadow: 0 -3px 0 #000000 !important;
 }
 
 /* Scrollbalken: dauerhaft orange, auch ohne Maus darüber */
