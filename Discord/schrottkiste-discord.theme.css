@@ -1,7 +1,7 @@
 /**
  * @name Schrottkiste
  * @author Luka (mit Claude)
- * @version 1.8.1
+ * @version 1.8.2
  * @description Dunkles Grau mit warmem Gelb im Stil von schrottkiste-community.de: Glas-Optik, weiche Rundungen, Poppins.
  * @source https://schrottkiste-community.de
  */
@@ -28,7 +28,7 @@
     --sk-name-shade: .16;          /* Schattierung der Usernamen: 0 = aus, .3 = kräftig */
     --sk-name-online: #ececf2;     /* Namen online (Mitgliederliste, Direktnachrichten) */
     --sk-offline: .6;              /* Offline: kleiner = blasser, 1 = kein Unterschied */
-    --sk-scroll: 3px;              /* Breite des Scrollbalkens */
+    --sk-scroll: 6px;              /* Breite des Scrollbalkens */
     --sk-avatar-zoom: 2.5;         /* Zoom der Profilbilder beim Hovern: 1 = aus */
     --sk-menu-solid: .8;           /* Menüs: kleiner = durchsichtiger, 1 = deckend */
     --sk-chat-solid: .66;          /* Chat: kleiner = dein Farbverlauf scheint stärker durch, 1 = dunkelgrau */
