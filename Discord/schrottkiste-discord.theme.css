@@ -1,7 +1,7 @@
 /**
  * @name Schrottkiste
  * @author Luka (mit Claude)
- * @version 1.7.1
+ * @version 1.8.0
  * @description Dunkles Grau mit warmem Gelb im Stil von schrottkiste-community.de: Glas-Optik, weiche Rundungen, Poppins.
  * @source https://schrottkiste-community.de
  */
@@ -26,6 +26,8 @@
     --sk-msg-gap: 22px;            /* Abstand zwischen Nachrichten */
     --sk-msg-line: .26;            /* Trennlinie: 0 = unsichtbar, .4 = kräftig */
     --sk-name-shade: .16;          /* Schattierung der Usernamen: 0 = aus, .3 = kräftig */
+    --sk-name-online: #ececf2;     /* Namen online (Mitgliederliste, Direktnachrichten) */
+    --sk-offline: .6;              /* Offline: kleiner = blasser, 1 = kein Unterschied */
     --sk-avatar-zoom: 2.5;         /* Zoom der Profilbilder beim Hovern: 1 = aus */
     --sk-menu-solid: .8;           /* Menüs: kleiner = durchsichtiger, 1 = deckend */
     --sk-chat-solid: .66;          /* Chat: kleiner = dein Farbverlauf scheint stärker durch, 1 = dunkelgrau */
@@ -428,6 +430,45 @@ nav [class*="blobContainer"] [class*="icon"] {
 [class*="userProfileOuter"] {
     border-radius: var(--sk-radius) !important;
     box-shadow: 0 14px 40px rgba(0, 0, 0, .45) !important;
+}
+
+/* Namen in Mitgliederliste und Direktnachrichten: online hell, offline sichtbar blasser.
+   Rollenfarben bleiben erhalten. */
+[class*="members_"],
+[class*="privateChannels"] {
+    --channels-default: var(--sk-name-online);
+    --text-muted: #c3c5cf;
+    --text-secondary: #c3c5cf;
+}
+[class*="members_"] :is([class^="name_"], [class*=" name_"]),
+[class*="privateChannels"] :is([class^="name_"], [class*=" name_"]) {
+    color: var(--sk-name-online) !important;
+}
+[class*="members_"] :is([class^="name_"], [class*=" name_"]) [class*="username"]:not([style*="color"]):not([class*="radient"]) {
+    color: inherit !important;
+}
+/* Offline in der Mitgliederliste: blasser und mit entsättigtem Bild */
+[class*="members_"] [class*="offline_"] {
+    opacity: var(--sk-offline) !important;
+    transition: opacity .2s ease;
+}
+[class*="members_"] [class*="offline_"] [class*="layout"] > [class*="avatar"] {
+    filter: grayscale(.7);
+}
+[class*="members_"] [class*="offline_"]:hover {
+    opacity: 1 !important;
+}
+/* Offline in den Direktnachrichten */
+[class*="privateChannels"] [class*="layout"]:has([aria-label$="Offline" i]) :is([class^="name_"], [class*=" name_"]) {
+    color: color-mix(in srgb, var(--sk-name-online) calc(var(--sk-offline) * 100%), transparent) !important;
+}
+/* Geöffnet oder ungelesen: immer reinweiß */
+[class*="privateChannels"] [class*="nteractiveSelected"] :is([class^="name_"], [class*=" name_"]),
+[class*="privateChannels"] [class*="highlighted"] :is([class^="name_"], [class*=" name_"]) {
+    color: #ffffff !important;
+}
+[class*="privateChannels"] [class*="highlighted"] :is([class^="name_"], [class*=" name_"]) {
+    font-weight: 700;
 }
 
 /* Kopfleiste (Chat und Anruf): keine Trennlinien */
